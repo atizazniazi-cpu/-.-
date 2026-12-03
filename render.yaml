@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: niazi-md
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: PAIRING_SECRET
+        generateValue: true
+      - key: OWNER_NUMBER
+        sync: false
+      - key: BOT_PREFIX
+        value: "."
+      - key: AUTH_DIR
+        value: "./auth_info"
