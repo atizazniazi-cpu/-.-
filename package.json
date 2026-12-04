@@ -1,1 +1,19 @@
-{"name":"niazi-md","version":"1.0.0","private":true,"type":"module","engines":{"node":">=20"},"scripts":{"start":"node src/index.js"},"dependencies":{"@whiskeysockets/baileys":"6.7.18","dotenv":"16.4.7","express":"4.21.2","pino":"9.6.0","sharp":"0.33.5"}}
+{
+  "name": "niazi-x-md-mini",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "6.7.18",
+    "dotenv": "16.4.7",
+    "express": "4.21.2",
+    "pino": "9.6.0",
+    "sharp": "0.33.5"
+  }
+}
