@@ -1,21 +1,18 @@
-# NIAZI-MD
+# NIAZI X MD — MINI BOT
 
-Node.js WhatsApp Web bot starter with Pairing Code login and a mobile pairing page.
+WhatsApp Web multi-device bot starter built with Node.js and Baileys. Includes a responsive RGB-neon pairing page and 100+ command names/aliases across general, text, fun, math, conversion, group-info and sticker categories.
 
-## Implemented commands
-`.menu`, `.help`, `.ping`, `.alive`, `.runtime`, `.owner`, `.time`, `.date`, `.jid`, `.groupinfo`, `.admins`, `.upper`, `.lower`, `.reverse`, `.echo`, `.calc`, `.sticker`, `.as`.
+## Commands
+Use `.menu` or `.help` to view the command list. Prefix defaults to `.`. Commands include text helpers, time/date, group information, safe fun commands, arithmetic, unit conversions and image-to-sticker. Group commands are read-only; the bot does not mass-message or automatically add members.
 
-`.as` resends a replied audio message as a WhatsApp voice note; it is not a static audio sticker. The earlier 300-command catalogue is a roadmap, not 300 implemented commands.
+## Render setup
+1. Connect this GitHub repository to Render as a Web Service.
+2. Build command: `npm install`; Start command: `npm start`; Health check: `/health`.
+3. Set `PAIRING_SECRET` to a long private value in Render, `OWNER_NUMBER` to your own number in international digits-only format, and `BOT_PREFIX` to `.`.
+4. Open the service URL, enter your WhatsApp number including country code and the private pairing key, then request the pairing code.
+5. In WhatsApp, open Linked devices → Link a device → Link with phone number instead.
 
-## Deploy to Render
-1. Connect this repo to Render as a Node Web Service.
-2. Build: `npm install`; Start: `npm start`; Health check: `/health`.
-3. Set `PAIRING_SECRET` to a long private secret, `OWNER_NUMBER` to your number in international digits-only format, `BOT_PREFIX` to `.`, and `AUTH_DIR` to `./auth_info`.
-4. Open the Render URL, enter your phone number with country code and pairing secret, then request the code.
-5. WhatsApp → Linked devices → Link a device → Link with phone number instead.
-
-## Free plan caveat
-Render Free services can spin down after inactivity and have ephemeral filesystems. Your WhatsApp session may be lost after a restart or spin-down; persistent disks require an eligible paid plan. Do not expect guaranteed 24/7 operation on Free.
-
-## Security
-Never commit session files or share pairing codes/secrets. Use only an account you control. This is an unofficial WhatsApp Web client; comply with WhatsApp terms and do not spam.
+## Important
+- Pair only a WhatsApp account you own. Never share the pairing code or pairing key.
+- This is an unofficial WhatsApp Web client; use it responsibly and follow WhatsApp terms. Do not spam or send unsolicited bulk messages.
+- Render Free may sleep after inactivity and has an ephemeral filesystem. The bot is not guaranteed to stay online 24/7, and its linked session may be lost after restarts. A persistent disk/always-on service may require a paid plan.
