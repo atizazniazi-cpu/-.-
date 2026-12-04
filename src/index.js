@@ -8,7 +8,7 @@ import fs from 'node:fs';
 const app=express();
 app.use(express.json({limit:'1mb'}));
 const PORT=Number(process.env.PORT||3000), PREFIX=process.env.BOT_PREFIX||'.';
-const OWNER=(process.env.OWNER_NUMBER||'').replace(/\\D/g,'');
+const OWNER=(process.env.OWNER_NUMBER||'').replace(/\D/g,'');
 const SECRET=process.env.PAIRING_SECRET||'', AUTH_DIR=process.env.AUTH_DIR||'./auth_info';
 const logger=pino({level:'silent'});
 let sock=null, connection='offline', pairingBusy=false, registered=false;
@@ -79,8 +79,8 @@ async function handleMessage(m){
   return reply(jid,'👮 Admins: '+admins.map(x=>x.id.split('@')[0]).join(', '),m);
  }
  if(c==='calc'||['add','sub','mul','div','square','cube','sqrt','abs','round','floor','ceil','random','percent'].includes(c)){
-  const nums=(arg.match(/-?\\d+(?:\\.\\d+)?/g)||[]).map(Number);
-  if(c==='calc'){if(!/^[0-9+\\-*/().%\\s]+$/.test(arg))return reply(jid,'Example: .calc (12+8)*3',m);return reply(jid,'For safety, use .add/.sub/.mul/.div for arithmetic.',m);}
+  const nums=(arg.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);
+  if(c==='calc'){if(!/^[0-9+\-*/().%\s]+$/.test(arg))return reply(jid,'Example: .calc (12+8)*3',m);return reply(jid,'For safety, use .add/.sub/.mul/.div for arithmetic.',m);}
   if(c==='random')return reply(jid,'🎲 '+(nums.length>=2?Math.floor(Math.random()*(Math.max(...nums)-Math.min(...nums)+1))+Math.min(...nums):Math.floor(Math.random()*100)+1),m);
   if(c==='percent')return reply(jid,nums.length>=2?(nums[0]*nums[1]/100)+'':'Usage: .percent amount percent',m);
   if(c==='square'||c==='cube'||c==='sqrt'||c==='abs'||c==='round'||c==='floor'||c==='ceil'){if(!nums.length)return reply(jid,'Enter a number.',m);const n=nums[0],v=c==='square'?n*n:c==='cube'?n**3:c==='sqrt'?Math.sqrt(n):c==='abs'?Math.abs(n):c==='round'?Math.round(n):c==='floor'?Math.floor(n):Math.ceil(n);return reply(jid,String(v),m);}
@@ -103,7 +103,7 @@ app.post('/pair',async(req,res)=>{
  if(now-last<30000)return res.status(429).json({error:'Wait 30 seconds before trying again.'});
  if(!SECRET||typeof req.body?.secret!=='string'||req.body.secret!==SECRET)return res.status(401).json({error:'Incorrect pairing key.'});
  if(pairingBusy)return res.status(429).json({error:'A pairing request is already running.'});
- const phone=String(req.body.phone||'').replace(/\\D/g,'');
+ const phone=String(req.body.phone||'').replace(/\D/g,'');
  if(phone.length<8||phone.length>15)return res.status(400).json({error:'Enter a valid number with country code.'});
  pairingBusy=true;lastPairByIp.set(ip,now);
  try{const wa=await startSocket();if(registered)return res.status(409).json({error:'A WhatsApp account is already linked to this service.'});await new Promise(r=>setTimeout(r,1200));const code=await wa.requestPairingCode(phone);return res.json({code});}
