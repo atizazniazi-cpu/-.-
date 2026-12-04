@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: niazi-md
+    name: niazi-x-md-mini
     runtime: node
     plan: free
     buildCommand: npm install
@@ -8,7 +8,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION
-        value: 20
+        value: "20"
       - key: PAIRING_SECRET
         generateValue: true
       - key: OWNER_NUMBER
